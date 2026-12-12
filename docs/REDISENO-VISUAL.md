@@ -17,12 +17,12 @@ El cambio se limita a presentación: CSS, carga de tipografías, texto editorial
 - `index.html`: carga las dos tipografías solicitadas, reemplazando la referencia tipográfica anterior.
 - `src/index.css`: variables de color, familias tipográficas, estilos base, foco y movimiento reducido.
 - `src/App.css`: encabezado, menú, formularios, mensajes, tarjetas, álbum, filtros, pie y adaptación responsive.
-- `src/components/Inicio.css`: portada, destinos editoriales, estadísticas y preguntas frecuentes.
-- `src/components/Inicio.jsx`: cambia únicamente la presentación y textos de la portada; eventos y fotografías se conservan.
+- `src/components/inicio/Inicio.css`: portada, destinos editoriales, estadísticas y preguntas frecuentes.
+- `src/components/inicio/Inicio.jsx`: cambia únicamente la presentación y textos de la portada; eventos y fotografías se conservan.
 - `src/App.jsx`: agrega solamente las clases `seccion-viajes` y `seccion-destinos` respecto del estado anterior a este rediseño.
-- `src/components/AccesoCuenta.css`: presentación de acceso, registro y botón de sesión, sin modificar el componente ni sus operaciones.
-- `src/components/LugaresTuristicos.css`: buscador y tarjetas de Nominatim/Wikidata, sin modificar JSX ni lógica.
-- `src/components/MapaRecuerdos.css`: colores y presentación del mapa y su etiqueta, sin modificar datos ni interacción.
+- `src/components/cuenta/AccesoCuenta.css`: presentación de acceso, registro y botón de sesión, sin modificar el componente ni sus operaciones.
+- `src/components/destinos/LugaresTuristicos.css`: buscador y tarjetas de Nominatim/Wikidata, sin modificar JSX ni lógica.
+- `src/components/recuerdos/MapaRecuerdos.css`: colores y presentación del mapa y su etiqueta, sin modificar datos ni interacción.
 
 ## Verificación
 

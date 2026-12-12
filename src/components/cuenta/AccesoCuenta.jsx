@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { entrarCuenta, mensajeSesion, registrarCuenta, salirCuenta } from '../services/sesion'
+import { entrarCuenta, mensajeSesion, registrarCuenta, salirCuenta } from '../../services/sesion'
 import './AccesoCuenta.css'
 
 function IconoUsuario() {

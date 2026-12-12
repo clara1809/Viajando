@@ -1,5 +1,5 @@
 import FotoRecuerdo from './FotoRecuerdo'
-import { obtenerFotos } from '../utils/viajes'
+import { obtenerFotos } from '../../utils/viajes'
 
 export function FotosDelViaje({ viaje }) {
   const fotos = obtenerFotos(viaje)

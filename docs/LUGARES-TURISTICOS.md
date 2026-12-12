@@ -93,7 +93,7 @@ No se modificaron Firebase, credenciales, autenticación, reglas, viajes, recuer
 - Eliminado `src/data/atracciones.js`: deja de existir el catálogo local de atracciones.
 - `server/lugares.mjs`: búsqueda mundial con Nominatim, SPARQL geográfico, normalización, caché y errores parciales.
 - `src/services/lugares.js`: fetch por texto de destino y caché de respuestas completas.
-- `src/components/LugaresTuristicos.jsx`: formulario, ciudad guardable, hasta 12 atracciones y estados; reutiliza el CSS existente.
+- `src/components/destinos/LugaresTuristicos.jsx`: formulario, ciudad guardable, hasta 12 atracciones y estados; reutiliza el CSS existente.
 - `src/hooks/useDatosUsuario.js`: agrega identidad Wikidata al guardado transaccional y mantiene compatibilidad con registros anteriores.
 - `.env.example`: documenta la URL SPARQL opcional.
 - `tests/lugares.test.mjs` y `tests/datos.test.mjs`: pruebas de búsqueda, consulta, normalización, errores, caché y guardado.

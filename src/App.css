@@ -59,7 +59,7 @@ main > p[role='alert'] { color: var(--error); background: #F6EBE5; border-color:
 .tarjeta-viaje { max-width: 700px; margin: 20px auto; padding: clamp(24px, 4vw, 36px); background: var(--papel); border: 1px solid var(--borde); border-radius: 10px; text-align: left; box-shadow: 0 4px 20px #292C2704; }
 .tarjeta-viaje h3 { color: var(--carbon); font-size: 36px; margin: 0 0 12px; }
 .tarjeta-viaje p { font-size: 14px; margin: 8px 0; }
-.tarjeta-viaje > p:first-of-type { color: var(--oliva-profundo); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+.tarjeta-viaje .pais-destino { color: var(--oliva-profundo); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
 .tarjeta-viaje button { margin: 16px 8px 0 0; padding: 10px 16px; font-size: 13px; }
 .tarjeta-viaje button + button { color: var(--oliva-profundo); background: transparent; border-color: var(--borde); }
 .tarjeta-viaje button + button:hover:not(:disabled) { background: var(--arena); border-color: var(--oliva); }
@@ -173,9 +173,28 @@ main > p[role='alert'] { color: var(--error); background: #F6EBE5; border-color:
 }
 
 /* Destinos pendientes: el mismo acabado del formulario, en un álbum horizontal. */
-.carrusel-destinos { padding: 28px 24px 36px; }
+.seccion-destinos .lista-viajes > h2 { margin-bottom: 8px; }
+.contador-destinos { margin: 0 0 16px; }
+.flechas-destinos { display: flex; justify-content: center; gap: 12px; }
+.flechas-destinos button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--oliva-profundo);
+}
+.flechas-destinos button:hover:not(:disabled) { background: var(--salvia-claro); border-color: var(--oliva); }
+.carrusel-destinos { padding: 28px 24px 36px; scroll-padding-inline: 24px; }
 .carrusel-destinos .tarjeta-viaje {
-  flex: 0 0 min(480px, 82%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 48px auto 24px;
+  flex: 0 0 min(480px, 100%);
+  padding-bottom: 12px;
   min-width: 0;
   margin: 0;
   scroll-snap-align: start;
@@ -185,12 +204,47 @@ main > p[role='alert'] { color: var(--error); background: #F6EBE5; border-color:
   box-shadow: 0 0 28px #59614926, 0 12px 32px #292C2720;
 }
 .carrusel-destinos .tarjeta-viaje h3 { color: var(--oliva-profundo); }
-.carrusel-destinos .tarjeta-viaje > p { white-space: pre-wrap; }
-.carrusel-destinos .edicion-destino { cursor: auto; user-select: text; }
+.resumen-destino > * {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+.resumen-destino h3 { line-height: 1.2; height: 1.2em; }
+.resumen-destino .pais-destino { height: 1.8em; margin: 0 0 16px; }
+.motivo-destino { white-space: pre-wrap; }
+.resumen-destino .motivo-destino { height: 7.2em; -webkit-line-clamp: 4; margin: 0; }
+.tarjeta-viaje .leer-destino {
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  color: var(--oliva-profundo);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tarjeta-viaje .leer-destino:hover { background: transparent; color: var(--carbon); }
+.tarjeta-viaje > .acciones-destino { grid-row: 3; margin-top: 12px; flex-wrap: nowrap; }
+.tarjeta-viaje > .acciones-destino button:first-child { flex: 1; padding-inline: 4px; }
+.tarjeta-viaje > .acciones-destino button + button { flex: 0 0 44px; padding: 0; display: grid; place-items: center; }
+.acciones-destino svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.tarjeta-viaje .confirmacion-destino { grid-row: 4; align-self: end; font-size: 12px; }
+.dialogo-destino {
+  width: min(520px, 92vw);
+  max-height: 85dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(20px, 4vw, 36px);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--papel);
+  cursor: auto;
+  user-select: text;
+}
+.dialogo-destino::backdrop { background: #292c2766; }
 .destino-unico { justify-content: center; cursor: default; }
-.destino-unico .tarjeta-viaje { flex-basis: min(700px, 100%); }
 @media (max-width: 600px) {
-  .carrusel-destinos { padding-inline: 16px; }
-  .carrusel-destinos .tarjeta-viaje { flex-basis: 90%; padding: 24px; }
-  .destino-unico .tarjeta-viaje { flex-basis: 100%; }
+  .carrusel-destinos { padding-inline: 8px; scroll-padding-inline: 8px; }
+  .carrusel-destinos .tarjeta-viaje { padding: 24px 16px 12px; }
+  .tarjeta-viaje > .acciones-destino { gap: 6px; }
 }

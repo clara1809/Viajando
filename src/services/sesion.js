@@ -1,5 +1,5 @@
 import { browserLocalPersistence, createUserWithEmailAndPassword, EmailAuthProvider, linkWithCredential, setPersistence, signInWithEmailAndPassword, signOut } from 'firebase/auth'
-import { auth } from '../firebase'
+import { auth } from '../config/firebase'
 
 // Serializa las operaciones de registro, inicio y cierre de sesión.
 let cola = Promise.resolve()

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged } from 'firebase/auth'
 import { addDoc, collection, deleteDoc, doc, onSnapshot, runTransaction, updateDoc } from 'firebase/firestore'
-import { auth, db } from '../firebase'
+import { auth, db } from '../config/firebase'
 
 function mensajeError(error) {
   if (!error.code && error.message) return error.message

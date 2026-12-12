@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import paises from '../data/mapaMundial.json'
-import { obtenerCodigoPais, obtenerPaisesVisitados } from '../utils/paises'
+import paises from '../../data/mapaMundial.json'
+import { obtenerCodigoPais, obtenerPaisesVisitados } from '../../utils/paises'
 import './MapaRecuerdos.css'
 
 const paisesDelMapa = paises.filter(pais => pais.iso2 !== 'AQ' && pais.id !== 'ATA')

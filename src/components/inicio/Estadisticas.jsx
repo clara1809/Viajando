@@ -1,5 +1,5 @@
-import { obtenerContinentesVisitados, obtenerPaisesVisitados } from '../utils/paises'
-import continentes from '../data/continentes.json'
+import { obtenerContinentesVisitados, obtenerPaisesVisitados } from '../../utils/paises'
+import continentes from '../../data/continentes.json'
 
 export default function Estadisticas({ viajes, lugares, cargando, error }) {
   const indicadores = [

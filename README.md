@@ -89,7 +89,7 @@ Reiniciar el servidor después de modificar `.env`.
    **Reglas** de Firestore y publicarlo. Las reglas permiten leer y escribir
    únicamente documentos dentro de la ruta del usuario autenticado cuyo UID coincida.
 
-La conexión se inicializa en [src/firebase.js](src/firebase.js), que lee las variables
+La conexión se inicializa en [src/config/firebase.js](src/config/firebase.js), que lee las variables
 mediante `import.meta.env`. Las operaciones sobre la base están en
 [src/hooks/useDatosUsuario.js](src/hooks/useDatosUsuario.js):
 
@@ -194,16 +194,37 @@ el despliegue de Vercel no las actualiza.
 ## Organización del código
 
 ```text
-src/App.jsx                 Navegación, formularios y pantallas principales
-src/components/             Inicio, acceso, tarjetas, galerías, mapa y buscador
-src/hooks/useDatosUsuario.js Lectura y escritura de datos por usuario
-src/services/               Autenticación y consulta al buscador
-src/utils/                  Validaciones, filtros y cálculo de países visitados
-src/firebase.js             Inicialización de Firebase
-api/lugares.js              Función serverless para Vercel
-server/lugares.mjs           Consultas a Nominatim y Wikidata
-firestore.rules             Permisos de acceso a Firestore
-.env.example                Nombres de variables de configuración
-tests/                      Pruebas automatizadas con datos simulados
-docs/                       Documentación técnica y guías de verificación
+src/
+├── App.jsx                     Acceso, navegación y composición de las pantallas
+├── App.css                     Estilos compartidos de la aplicación
+├── main.jsx                    Punto de entrada de React
+├── index.css                   Estilos globales y variables visuales
+├── config/firebase.js          Inicialización de Firebase
+├── pages/                      MisViajes, MisRecuerdos y PorConocer
+├── components/
+│   ├── common/                 Carrusel con arrastre y navegación por teclado
+│   ├── cuenta/                 Acceso y registro de usuarios
+│   ├── inicio/                 Portada y estadísticas
+│   ├── destinos/               Tarjetas de pendientes y buscador turístico
+│   └── recuerdos/              Fotografías, galería y mapa
+├── hooks/
+│   ├── useAplicacion.js        Estado de pantallas, formularios y acciones
+│   └── useDatosUsuario.js      Sesión y lectura/escritura por usuario
+├── services/                   Autenticación y cliente del buscador
+├── utils/                      Validaciones, filtros y países visitados
+└── data/                       Países, continentes y geometrías del mapa
+api/lugares.js                  Función serverless para Vercel
+server/lugares.mjs              Consultas a Nominatim y Wikidata
+public/                        Logotipo, íconos e imagen de reemplazo
+scripts/                       Generación del mapa y comprobación del buscador
+firestore.rules                Permisos de acceso a Firestore
+.env.example                   Variables de configuración de ejemplo
+tests/                         Pruebas automatizadas con datos simulados
+docs/                          Documentación técnica y guías de verificación
 ```
+
+Cada componente que necesita estilos propios conserva su CSS en la misma carpeta.
+Las pantallas reciben sus datos y acciones desde `useAplicacion`; las operaciones
+con Firebase se mantienen en `useDatosUsuario` y en el servicio de sesión.
+`Carrusel` centraliza el arrastre, el ajuste a la tarjeta más cercana y la
+navegación por teclado para recuerdos y destinos pendientes.
